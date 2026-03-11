@@ -199,7 +199,7 @@ graph TB
 
 ```bash
 # 1️⃣  Clone the repository
-git clone https://github.com/your-username/wormhole-attack-detection-wsn.git
+git clone https://github.com/Asif-3/Wormhole-Attack-Detection-in-WSN.git
 cd wormhole-attack-detection-wsn
 
 # 2️⃣  Create a virtual environment (recommended)
@@ -656,3 +656,4 @@ If you found this project useful, please consider giving it a ⭐!
 <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=600&size=18&duration=4000&pause=2000&color=3FB950&center=true&vCenter=true&repeat=true&width=500&height=40&lines=Made+with+❤️+for+Network+Security+Research" alt="Footer" />
 
 </div>
+
