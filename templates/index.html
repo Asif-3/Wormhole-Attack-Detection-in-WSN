@@ -1,0 +1,1631 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WSN Wormhole Attack Detection | Advanced AI Security Framework</title>
+    <meta name="description"
+        content="Advanced AI-powered wormhole attack detection framework for wireless sensor networks — XGBoost, Ensemble Learning, Trust Scoring, Self-Healing Routing, and SHAP Explainability.">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- vis-network -->
+    <script src="https://unpkg.com/vis-network@9.1.6/standalone/umd/vis-network.min.js"></script>
+
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+
+<body>
+
+    <!-- ════════════════════ LOADING OVERLAY ════════════════════ -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="loading-content">
+            <div class="loading-spinner">
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+                <div class="spinner-ring"></div>
+            </div>
+            <h3 class="loading-title">Running Simulation</h3>
+            <p class="loading-subtitle" id="loadingText">Deploying sensor nodes...</p>
+            <div class="loading-bar">
+                <div class="loading-bar-fill" id="loadingBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ════════════════════ SIDEBAR ════════════════════ -->
+    <aside class="sidebar" id="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                </div>
+                <div>
+                    <span class="logo-text">WSN Shield</span>
+                    <span class="logo-sub">Wormhole Detection</span>
+                </div>
+            </div>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="#hero" class="nav-item active" data-section="hero" id="navHero">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z" />
+                    <polyline points="9 22 9 12 15 12 15 22" />
+                </svg>
+                <span>Dashboard</span>
+            </a>
+            <a href="#simulation" class="nav-item" data-section="simulation" id="navSimulation">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="5 3 19 12 5 21 5 3" />
+                </svg>
+                <span>Auto Simulation</span>
+            </a>
+            <a href="#stepmode" class="nav-item" data-section="stepmode" id="navStepmode">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <circle cx="12" cy="12" r="3" />
+                </svg>
+                <span>Step Attack Mode</span>
+            </a>
+            <a href="#manual" class="nav-item" data-section="manual" id="navManual">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                </svg>
+                <span>Manual Transfer</span>
+            </a>
+            <a href="#topology" class="nav-item" data-section="topology" id="navTopology">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="6" cy="6" r="3" />
+                    <circle cx="18" cy="18" r="3" />
+                    <circle cx="18" cy="6" r="3" />
+                    <circle cx="6" cy="18" r="3" />
+                    <line x1="8.5" y1="7.5" x2="15.5" y2="16.5" />
+                    <line x1="15.5" y1="7.5" x2="8.5" y2="16.5" />
+                </svg>
+                <span>Topology</span>
+            </a>
+            <a href="#performance" class="nav-item" data-section="performance" id="navPerformance">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <line x1="18" y1="20" x2="18" y2="10" />
+                    <line x1="12" y1="20" x2="12" y2="4" />
+                    <line x1="6" y1="20" x2="6" y2="14" />
+                </svg>
+                <span>Performance</span>
+            </a>
+            <a href="#detection" class="nav-item" data-section="detection" id="navDetection">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                </svg>
+                <span>Detection</span>
+            </a>
+            <a href="#ml" class="nav-item" data-section="ml" id="navML">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                </svg>
+                <span>ML Models</span>
+            </a>
+            <a href="#energy" class="nav-item" data-section="energy" id="navEnergy">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                </svg>
+                <span>Energy Analysis</span>
+            </a>
+            <a href="#trust" class="nav-item" data-section="trust" id="navTrust">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <polyline points="9 12 11 14 15 10" />
+                </svg>
+                <span>Trust & Routing</span>
+            </a>
+            <a href="#xai" class="nav-item" data-section="xai" id="navXAI">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                </svg>
+                <span>XAI / SHAP</span>
+            </a>
+            <a href="#experiments" class="nav-item" data-section="experiments" id="navExperiments">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path
+                        d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" />
+                </svg>
+                <span>Experiments</span>
+            </a>
+            <a href="#logs" class="nav-item" data-section="logs" id="navLogs">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                    <polyline points="14 2 14 8 20 8" />
+                    <line x1="16" y1="13" x2="8" y2="13" />
+                    <line x1="16" y1="17" x2="8" y2="17" />
+                </svg>
+                <span>Packet Logs</span>
+            </a>
+        </nav>
+        <div class="sidebar-footer">
+            <div class="sidebar-badge">🤖 Advanced AI WSN Security v2.0</div>
+        </div>
+    </aside>
+
+    <!-- ════════════════════ MAIN CONTENT ════════════════════ -->
+    <main class="main-content">
+
+        <!-- ── HERO SECTION ─────────────────────────────────── -->
+        <section id="hero" class="section hero-section">
+            <div class="hero-bg">
+                <div class="particle" style="--x:10%;--y:20%;--d:6s;--s:0.8"></div>
+                <div class="particle" style="--x:30%;--y:70%;--d:8s;--s:1.2"></div>
+                <div class="particle" style="--x:60%;--y:15%;--d:7s;--s:0.6"></div>
+                <div class="particle" style="--x:80%;--y:60%;--d:9s;--s:1.0"></div>
+                <div class="particle" style="--x:45%;--y:85%;--d:5s;--s:0.9"></div>
+                <div class="particle" style="--x:90%;--y:30%;--d:10s;--s:0.7"></div>
+                <div class="hero-grid-bg"></div>
+            </div>
+            <div class="hero-content">
+                <div class="hero-badge animate-fade-in">
+                    <span class="badge-dot"></span>
+                    AI-Based Wormhole Attack Detection Framework
+                </div>
+                <h1 class="hero-title animate-fade-in-up">
+                    WSN Wormhole<br>
+                    <span class="gradient-text">Detection System</span>
+                </h1>
+                <p class="hero-description animate-fade-in-up delay-1">
+                    An advanced AI-powered simulation framework for detecting and mitigating wormhole attacks in
+                    Wireless Sensor Networks — featuring XGBoost ensemble learning, SHAP explainability,
+                    trust-based routing, self-healing rerouting, energy analysis, and multi-wormhole simulation.
+                </p>
+                <div class="hero-stats animate-fade-in-up delay-2" id="heroStats">
+                    <div class="hero-stat">
+                        <span class="stat-value" id="statNodes">--</span>
+                        <span class="stat-label">Sensor Nodes</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-value" id="statPackets">--</span>
+                        <span class="stat-label">Packets</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-value" id="statAccuracy">--</span>
+                        <span class="stat-label">ML Accuracy</span>
+                    </div>
+                    <div class="hero-stat">
+                        <span class="stat-value" id="statDetected">--</span>
+                        <span class="stat-label">Attacks Found</span>
+                    </div>
+                </div>
+                <div class="hero-btn-group animate-fade-in-up delay-3">
+                    <button class="btn-primary hero-btn" id="btnHeroSim" onclick="scrollToSection('simulation')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                            height="20">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        Auto Simulation
+                    </button>
+                    <button class="btn-outline hero-btn hero-btn-step" onclick="scrollToSection('stepmode')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                            height="20">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        Step Attack Mode
+                    </button>
+                    <button class="btn-outline hero-btn" onclick="scrollToSection('manual')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                            height="20">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg>
+                        Packet Testing
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── SIMULATION CONTROLS ─────────────────────────── -->
+        <section id="simulation" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <circle cx="12" cy="12" r="3" />
+                        <path
+                            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z" />
+                    </svg>
+                    Automatic Simulation Mode
+                </h2>
+                <p class="section-subtitle">Configure the wireless sensor network parameters and run the full AI
+                    pipeline with energy tracking, trust scoring, and explainable ML</p>
+            </div>
+
+            <!-- Experiment Mode Selector -->
+            <div class="experiment-selector" id="experimentSelector">
+                <div class="exp-label">Select Experiment Mode</div>
+                <div class="exp-cards">
+                    <button class="exp-card" id="expBtn1" onclick="selectExperiment(1)">
+                        <div class="exp-card-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">E1</div>
+                        <div class="exp-card-body">
+                            <span class="exp-card-title">Normal Network</span>
+                            <span class="exp-card-desc">WSN operating normally without any attack</span>
+                        </div>
+                    </button>
+                    <button class="exp-card exp-card-active" id="expBtn2" onclick="selectExperiment(2)">
+                        <div class="exp-card-icon" style="background:linear-gradient(135deg,#ef4444,#f59e0b)">E2</div>
+                        <div class="exp-card-body">
+                            <span class="exp-card-title">Under Attack</span>
+                            <span class="exp-card-desc">Network under active wormhole attack</span>
+                        </div>
+                    </button>
+                    <button class="exp-card" id="expBtn3" onclick="selectExperiment(3)">
+                        <div class="exp-card-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">E3</div>
+                        <div class="exp-card-body">
+                            <span class="exp-card-title">Attack + Detection</span>
+                            <span class="exp-card-desc">Attack with AI detection &amp; self-healing routing</span>
+                        </div>
+                    </button>
+                </div>
+            </div>
+
+            <div class="controls-grid">
+                <div class="control-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <circle cx="12" cy="12" r="10" />
+                        </svg>
+                        Number of Nodes
+                    </label>
+                    <input type="range" id="numNodes" min="10" max="80" value="40" class="range-input"
+                        oninput="updateRangeLabel(this)">
+                    <div class="range-info">
+                        <span>10</span><span class="range-value" id="numNodes_val">40</span><span>80</span>
+                    </div>
+                </div>
+
+                <div class="control-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                        Number of Packets
+                    </label>
+                    <input type="range" id="numPackets" min="50" max="500" value="300" step="10" class="range-input"
+                        oninput="updateRangeLabel(this)">
+                    <div class="range-info">
+                        <span>50</span><span class="range-value" id="numPackets_val">300</span><span>500</span>
+                    </div>
+                </div>
+
+                <div class="control-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <circle cx="12" cy="12" r="10" />
+                            <path d="M2 12h20" />
+                        </svg>
+                        Comm Range (m)
+                    </label>
+                    <input type="range" id="commRange" min="10" max="50" value="25" class="range-input"
+                        oninput="updateRangeLabel(this)">
+                    <div class="range-info">
+                        <span>10</span><span class="range-value" id="commRange_val">25</span><span>50</span>
+                    </div>
+                </div>
+
+                <div class="control-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        </svg>
+                        Tunnel Weight
+                    </label>
+                    <input type="range" id="tunnelWeight" min="0.1" max="5" value="1.0" step="0.1" class="range-input"
+                        oninput="updateRangeLabel(this)">
+                    <div class="range-info">
+                        <span>0.1</span><span class="range-value" id="tunnelWeight_val">1.0</span><span>5.0</span>
+                    </div>
+                </div>
+
+                <div class="control-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <line x1="2" y1="12" x2="22" y2="12" />
+                            <path d="M12 2l10 10-10 10" />
+                        </svg>
+                        Min Wormhole Distance (m)
+                    </label>
+                    <input type="range" id="minWhDistance" min="20" max="100" value="50" class="range-input"
+                        oninput="updateRangeLabel(this)">
+                    <div class="range-info">
+                        <span>20</span><span class="range-value" id="minWhDistance_val">50</span><span>100</span>
+                    </div>
+                </div>
+
+                <div class="control-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path
+                                d="M21 2l-2 2m-7.61 7.61a5.5 5.5 0 1 1-7.778 7.778 5.5 5.5 0 0 1 7.777-7.777zm0 0L15.5 7.5m0 0l3 3L22 7l-3-3m-3.5 3.5L19 4" />
+                        </svg>
+                        Random Seed
+                    </label>
+                    <input type="number" id="seed" value="42" min="1" max="9999" class="number-input">
+                </div>
+
+                <!-- Wormhole Node Selection (manual override) -->
+                <div class="control-card wh-nodes-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg>
+                        Malicious Node IDs
+                        <span class="wh-mode-pill" id="whModePill">manual</span>
+                    </label>
+                    <div class="wh-node-inputs">
+                        <div class="wh-node-field">
+                            <span class="wh-node-label attacker-1">M1</span>
+                            <input type="number" id="whNode1" value="5" min="0" max="79"
+                                class="number-input wh-node-input" placeholder="e.g. 5" oninput="updateWhModePill()">
+                        </div>
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"
+                            height="18" style="color:var(--text-muted);flex-shrink:0;margin-top:6px">
+                            <line x1="5" y1="12" x2="19" y2="12" />
+                            <polyline points="12 5 19 12 12 19" />
+                        </svg>
+                        <div class="wh-node-field">
+                            <span class="wh-node-label attacker-2">M2</span>
+                            <input type="number" id="whNode2" value="25" min="0" max="79"
+                                class="number-input wh-node-input" placeholder="e.g. 25" oninput="updateWhModePill()">
+                        </div>
+                    </div>
+                    <p class="wh-node-hint">Two colluding nodes that form the wormhole tunnel. Clear to auto-select.</p>
+                </div>
+
+                <!-- Multi-Wormhole Tunnels -->
+                <div class="control-card">
+                    <label class="control-label">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16"
+                            height="16">
+                            <path
+                                d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 0-2 2h-3" />
+                        </svg>
+                        Number of Wormhole Tunnels
+                    </label>
+                    <input type="range" id="numTunnels" min="1" max="4" value="1" step="1" class="range-input"
+                        oninput="updateRangeLabel(this)">
+                    <div class="range-info">
+                        <span>1</span><span class="range-value" id="numTunnels_val">1</span><span>4</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="run-btn-wrapper">
+                <button class="btn-run" id="btnRun" onclick="runSimulation()">
+                    <div class="btn-run-bg"></div>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24">
+                        <polygon points="5 3 19 12 5 21 5 3" />
+                    </svg>
+                    <span>Run Simulation</span>
+                </button>
+                <div class="exp-badge-wrap">
+                    <span class="exp-badge" id="currentExpBadge">Experiment 2: Under Attack</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── STEP-BY-STEP MANUAL ATTACK MODE ────────────────── -->
+        <section id="stepmode" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <circle cx="12" cy="12" r="3" />
+                    </svg>
+                    Step-by-Step Manual Attack Mode
+                </h2>
+                <p class="section-subtitle">Manually assign malicious nodes, specify source &amp; destination, and run
+                    the complete detection pipeline — no prior simulation needed.</p>
+            </div>
+
+            <!-- Step Progress Indicators -->
+            <div class="step-progress">
+                <div class="step-indicator step-active" id="stepIndicator1">
+                    <span class="step-num">1</span>
+                    <span class="step-label">Assign Malicious Nodes</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-indicator step-pending" id="stepIndicator2">
+                    <span class="step-num">2</span>
+                    <span class="step-label">Set Source &amp; Destination</span>
+                </div>
+                <div class="step-connector"></div>
+                <div class="step-indicator step-pending" id="stepIndicator3">
+                    <span class="step-num">3</span>
+                    <span class="step-label">Detection Results</span>
+                </div>
+            </div>
+
+            <!-- Input + Result Grid -->
+            <div class="step-main-grid">
+
+                <!-- LEFT: Steps 1 + 2 Input Panel -->
+                <div class="step-input-col">
+
+                    <!-- Step 1: Malicious Nodes -->
+                    <div class="step-card step-card-1">
+                        <div class="step-card-header">
+                            <span class="step-card-num step-num-1">1</span>
+                            <div>
+                                <h3>Assign Malicious Nodes</h3>
+                                <p>These two nodes will form the secret wormhole tunnel</p>
+                            </div>
+                        </div>
+                        <div class="step-node-row">
+                            <div class="step-node-block">
+                                <label class="step-node-lbl malicious-lbl-1">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        width="13" height="13">
+                                        <path
+                                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                    </svg>
+                                    Malicious Node 1
+                                </label>
+                                <input type="number" id="stepM1" class="step-node-input" value="5" min="0" max="79"
+                                    placeholder="e.g. 5">
+                            </div>
+                            <div class="step-wh-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+                                    height="22">
+                                    <path
+                                        d="M8 3H5a2 2 0 0 0-2 2v3m18 0V5a2 2 0 0 0-2-2h-3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 0-2 2h-3" />
+                                </svg>
+                                <span>Wormhole</span>
+                            </div>
+                            <div class="step-node-block">
+                                <label class="step-node-lbl malicious-lbl-2">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        width="13" height="13">
+                                        <path
+                                            d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                    </svg>
+                                    Malicious Node 2
+                                </label>
+                                <input type="number" id="stepM2" class="step-node-input" value="25" min="0" max="79"
+                                    placeholder="e.g. 25">
+                            </div>
+                        </div>
+                        <p class="step-hint">⚠ Nodes 0–39 available in 40-node default network</p>
+                    </div>
+
+                    <!-- Step 2: Source & Destination -->
+                    <div class="step-card step-card-2">
+                        <div class="step-card-header">
+                            <span class="step-card-num step-num-2">2</span>
+                            <div>
+                                <h3>Packet Source &amp; Destination</h3>
+                                <p>The packet will be routed through the wormhole network</p>
+                            </div>
+                        </div>
+                        <div class="step-node-row">
+                            <div class="step-node-block">
+                                <label class="step-node-lbl src-lbl">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        width="13" height="13">
+                                        <circle cx="12" cy="12" r="10" />
+                                    </svg>
+                                    Source Node
+                                </label>
+                                <input type="number" id="stepSrc" class="step-node-input" value="0" min="0" max="79"
+                                    placeholder="e.g. 0">
+                            </div>
+                            <div class="step-wh-icon send-icon">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="22"
+                                    height="22">
+                                    <line x1="22" y1="2" x2="11" y2="13" />
+                                    <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                                </svg>
+                                <span>Packet</span>
+                            </div>
+                            <div class="step-node-block">
+                                <label class="step-node-lbl dst-lbl">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                        width="13" height="13">
+                                        <circle cx="12" cy="12" r="10" />
+                                    </svg>
+                                    Destination Node
+                                </label>
+                                <input type="number" id="stepDst" class="step-node-input" value="39" min="0" max="79"
+                                    placeholder="e.g. 39">
+                            </div>
+                        </div>
+
+                        <div class="step-msg-row">
+                            <label class="step-node-lbl" style="margin-bottom:6px">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="13"
+                                    height="13">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg>
+                                Packet Message / Payload
+                            </label>
+                            <input type="text" id="stepMsg" class="step-msg-input"
+                                value="Test payload routed through WSN with wormhole tunnel"
+                                placeholder="Enter packet payload...">
+                        </div>
+                    </div>
+
+                    <!-- Run Button -->
+                    <button class="btn-step-run" id="btnStepRun" onclick="runStepSimulation()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"
+                            height="18">
+                            <polygon points="5 3 19 12 5 21 5 3" />
+                        </svg>
+                        Run Detection
+                    </button>
+                </div>
+
+                <!-- RIGHT: Step 3 Results Panel -->
+                <div class="step-result-col">
+                    <div id="stepResultPanel" class="step-result-panel hidden">
+
+                        <!-- Verdict Banner -->
+                        <div id="stepVerdict" class="step-verdict">⚡ Awaiting results...</div>
+
+                        <!-- Network Info Row -->
+                        <div class="step-net-row">
+                            <div class="step-net-stat">
+                                <span class="sns-label">Nodes</span>
+                                <span class="sns-value" id="stepNetNodes">--</span>
+                            </div>
+                            <div class="step-net-stat">
+                                <span class="sns-label">Edges</span>
+                                <span class="sns-value" id="stepNetEdges">--</span>
+                            </div>
+                            <div class="step-net-stat">
+                                <span class="sns-label">Wormhole</span>
+                                <span class="sns-value wh-color" id="stepNetWH">--</span>
+                            </div>
+                            <div class="step-net-stat">
+                                <span class="sns-label">Src-Dst Dist</span>
+                                <span class="sns-value" id="stepNetDist">--</span>
+                            </div>
+                        </div>
+
+                        <!-- Detection Flags -->
+                        <div class="step-flags-row">
+                            <div class="step-flag-card">
+                                <span class="sfc-label">Hop-Count Anomaly</span>
+                                <span class="step-flag" id="stepFlagHop">—</span>
+                            </div>
+                            <div class="step-flag-card">
+                                <span class="sfc-label">Delay Anomaly</span>
+                                <span class="step-flag" id="stepFlagDelay">—</span>
+                            </div>
+                            <div class="step-flag-card">
+                                <span class="sfc-label">Through Tunnel</span>
+                                <span class="step-flag" id="stepFlagTunnel">—</span>
+                            </div>
+                        </div>
+
+                        <!-- Route Metrics -->
+                        <div class="step-metrics-grid">
+                            <div class="step-metric"><span class="sm-lbl">Actual Hops</span><span class="sm-val"
+                                    id="stepResActualHops">--</span></div>
+                            <div class="step-metric"><span class="sm-lbl">Expected Hops</span><span class="sm-val"
+                                    id="stepResExpHops">--</span></div>
+                            <div class="step-metric"><span class="sm-lbl">Worm Delay</span><span class="sm-val"
+                                    id="stepResActualDelay">--</span></div>
+                            <div class="step-metric"><span class="sm-lbl">Clean Delay</span><span class="sm-val"
+                                    id="stepResCleanDelay">--</span></div>
+                            <div class="step-metric"><span class="sm-lbl">Clean Hops</span><span class="sm-val"
+                                    id="stepResCleanHops">--</span></div>
+                        </div>
+
+                        <!-- Wormhole Path -->
+                        <div class="step-path-section">
+                            <h4 class="step-path-title">🔴 Route via Wormhole Network</h4>
+                            <div class="path-visual" id="stepWormPath"></div>
+                        </div>
+                        <div class="step-path-section">
+                            <h4 class="step-path-title clean-title">✅ Clean Route (No Attack)</h4>
+                            <div class="path-visual clean-path-visual" id="stepCleanPath"></div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder -->
+                    <div class="step-result-placeholder" id="stepPlaceholder">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="60"
+                            height="60">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                            <circle cx="12" cy="12" r="3" />
+                        </svg>
+                        <p>Configure malicious nodes and packet route<br>then click <strong>Run Detection</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── MANUAL PACKET TRANSFER ──────────────────────── -->
+        <section id="manual" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                    </svg>
+                    Manual Packet Transfer Mode
+                </h2>
+                <p class="section-subtitle">Send a single packet between any two nodes and analyze its routing in
+                    real-time. Run the Automatic Simulation first to initialize the network.</p>
+            </div>
+
+            <div class="manual-grid">
+                <!-- Left: Input Panel -->
+                <div class="manual-input-panel">
+                    <div class="manual-card">
+                        <h3 class="manual-card-title">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18"
+                                height="18">
+                                <path d="M20 14.66V20a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h5.34" />
+                                <polygon points="18 2 22 6 12 16 8 16 8 12 18 2" />
+                            </svg>
+                            Packet Configuration
+                        </h3>
+
+                        <div class="manual-field-group">
+                            <div class="manual-field">
+                                <label class="manual-label" for="manualSrc">
+                                    <span class="node-badge source-badge">SRC</span>
+                                    Source Node ID
+                                </label>
+                                <input type="number" id="manualSrc" class="manual-input" placeholder="e.g. 0" min="0">
+                            </div>
+                            <div class="transfer-arrow">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="24"
+                                    height="24">
+                                    <line x1="5" y1="12" x2="19" y2="12" />
+                                    <polyline points="12 5 19 12 12 19" />
+                                </svg>
+                            </div>
+                            <div class="manual-field">
+                                <label class="manual-label" for="manualDst">
+                                    <span class="node-badge dest-badge">DST</span>
+                                    Destination Node ID
+                                </label>
+                                <input type="number" id="manualDst" class="manual-input" placeholder="e.g. 15" min="0">
+                            </div>
+                        </div>
+
+                        <div class="manual-field" style="margin-top:16px">
+                            <label class="manual-label" for="manualMsg">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14"
+                                    height="14">
+                                    <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+                                </svg>
+                                Packet Payload / Message
+                            </label>
+                            <input type="text" id="manualMsg" class="manual-input"
+                                placeholder="Hello WSN! Payload data..."
+                                value="Hello WSN! Test packet from manual mode.">
+                        </div>
+
+                        <div class="manual-info-row" id="manualNetInfo">
+                            <span id="manualNetStatus" class="net-status-badge net-status-idle">⚡ Run simulation
+                                first</span>
+                            <span id="manualNodeRange" class="net-status-range"></span>
+                        </div>
+
+                        <button class="btn-send-packet" id="btnSendPacket" onclick="sendManualPacket()">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="20"
+                                height="20">
+                                <line x1="22" y1="2" x2="11" y2="13" />
+                                <polygon points="22 2 15 22 11 13 2 9 22 2" />
+                            </svg>
+                            Send Packet
+                        </button>
+                    </div>
+
+                    <!-- Attack Alert Box -->
+                    <div id="manualAlertBox" class="manual-alert-box hidden">
+                        <div class="alert-header">
+                            <div class="alert-icon-wrap" id="alertIconWrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24"
+                                    height="24" id="alertIcon">
+                                    <path
+                                        d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                                    <line x1="12" y1="9" x2="12" y2="13" />
+                                    <line x1="12" y1="17" x2="12.01" y2="17" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h4 id="alertTitle">Attack Detected!</h4>
+                                <p id="alertSubtitle">Wormhole routing anomaly found</p>
+                            </div>
+                        </div>
+                        <div class="alert-details">
+                            <div class="alert-detail-row">
+                                <span>Hop Anomaly</span>
+                                <span id="alertHopAnomaly" class="alert-val">—</span>
+                            </div>
+                            <div class="alert-detail-row">
+                                <span>Delay Anomaly</span>
+                                <span id="alertDelayAnomaly" class="alert-val">—</span>
+                            </div>
+                            <div class="alert-detail-row">
+                                <span>Through Wormhole</span>
+                                <span id="alertThroughWH" class="alert-val">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Route Visualization -->
+                <div class="manual-result-panel">
+                    <div class="manual-result-card" id="manualResultCard">
+                        <!-- Placeholder state -->
+                        <div class="result-placeholder" id="resultPlaceholder">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" width="56"
+                                height="56">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                            <p>Send a packet to see routing results here</p>
+                        </div>
+
+                        <!-- Result state (hidden until packet sent) -->
+                        <div class="result-content hidden" id="resultContent">
+                            <div class="result-header-row">
+                                <div class="result-route-info">
+                                    <span class="route-node src-node" id="resultSrc">?</span>
+                                    <div class="route-arrow-line">
+                                        <div class="route-line" id="routeLine"></div>
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"
+                                            width="16" height="16">
+                                            <polyline points="9 18 15 12 9 6" />
+                                        </svg>
+                                    </div>
+                                    <span class="route-node dst-node" id="resultDst">?</span>
+                                </div>
+                                <div id="attackBadgeWrap"></div>
+                            </div>
+
+                            <div class="result-metrics-row">
+                                <div class="result-metric">
+                                    <span class="rm-label">Actual Hops</span>
+                                    <span class="rm-value" id="rmActualHops">—</span>
+                                </div>
+                                <div class="result-metric">
+                                    <span class="rm-label">Expected Hops</span>
+                                    <span class="rm-value" id="rmExpectedHops">—</span>
+                                </div>
+                                <div class="result-metric">
+                                    <span class="rm-label">Actual Delay</span>
+                                    <span class="rm-value" id="rmActualDelay">—</span>
+                                </div>
+                                <div class="result-metric">
+                                    <span class="rm-label">Clean Delay</span>
+                                    <span class="rm-value" id="rmCleanDelay">—</span>
+                                </div>
+                                <div class="result-metric">
+                                    <span class="rm-label">Src-Dst Distance</span>
+                                    <span class="rm-value" id="rmDistance">—</span>
+                                </div>
+                                <div class="result-metric">
+                                    <span class="rm-label">Clean Hops</span>
+                                    <span class="rm-value" id="rmCleanHops">—</span>
+                                </div>
+                            </div>
+
+                            <div class="result-path-section">
+                                <h4 class="path-section-title">Packet Route (Wormhole Network)</h4>
+                                <div class="path-visual" id="pathVisual"></div>
+                            </div>
+
+                            <div class="result-path-section clean-section">
+                                <h4 class="path-section-title">Clean Route (No Attack)</h4>
+                                <div class="path-visual clean-path-visual" id="cleanPathVisual"></div>
+                            </div>
+
+                            <div class="result-message-box">
+                                <span class="message-label">📦 Payload</span>
+                                <span class="message-content" id="resultMessage">—</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Packet History -->
+            <div class="manual-history-wrap">
+                <h3 class="history-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="18" height="18">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    Transfer History
+                    <button class="btn-clear-history" onclick="clearManualHistory()"
+                        title="Clear history">Clear</button>
+                </h3>
+                <div class="history-list" id="manualHistoryList">
+                    <div class="history-empty">No packets sent yet</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── NETWORK TOPOLOGY ────────────────────────────── -->
+        <section id="topology" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <circle cx="6" cy="6" r="3" />
+                        <circle cx="18" cy="18" r="3" />
+                        <circle cx="18" cy="6" r="3" />
+                        <circle cx="6" cy="18" r="3" />
+                        <line x1="8.5" y1="7.5" x2="15.5" y2="16.5" />
+                        <line x1="15.5" y1="7.5" x2="8.5" y2="16.5" />
+                    </svg>
+                    Network Topology
+                </h2>
+                <p class="section-subtitle">Interactive WSN graph — drag, zoom, and explore. Red nodes and dashed link =
+                    wormhole tunnel.</p>
+            </div>
+
+            <div class="topology-container">
+                <div class="topology-info">
+                    <div class="topo-stat"><span class="topo-stat-label">Nodes</span><span class="topo-stat-value"
+                            id="topoNodes">--</span></div>
+                    <div class="topo-stat"><span class="topo-stat-label">Edges</span><span class="topo-stat-value"
+                            id="topoEdges">--</span></div>
+                    <div class="topo-stat"><span class="topo-stat-label">Connected</span><span class="topo-stat-value"
+                            id="topoConnected">--</span></div>
+                    <div class="topo-stat"><span class="topo-stat-label">Avg Degree</span><span class="topo-stat-value"
+                            id="topoDegree">--</span></div>
+                    <div class="topo-stat wormhole-stat"><span class="topo-stat-label">Wormhole</span><span
+                            class="topo-stat-value" id="topoWormhole">--</span></div>
+                </div>
+                <div class="topology-legend">
+                    <div class="legend-item"><span class="legend-dot normal"></span> Normal Node</div>
+                    <div class="legend-item"><span class="legend-dot malicious"></span> Malicious Node</div>
+                    <div class="legend-item"><span class="legend-dot" style="background:#f59e0b;"></span> Low Trust Node
+                    </div>
+                    <div class="legend-item"><span class="legend-line normal-line"></span> Normal Link</div>
+                    <div class="legend-item"><span class="legend-line wormhole-line"></span> Wormhole Tunnel</div>
+                </div>
+                <div id="topologyGraph" class="topology-graph"></div>
+            </div>
+        </section>
+
+        <!-- ── PERFORMANCE METRICS ─────────────────────────── -->
+        <section id="performance" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <line x1="18" y1="20" x2="18" y2="10" />
+                        <line x1="12" y1="20" x2="12" y2="4" />
+                        <line x1="6" y1="20" x2="6" y2="14" />
+                    </svg>
+                    Performance Metrics
+                </h2>
+                <p class="section-subtitle">Comparing network performance with and without the wormhole attack</p>
+            </div>
+
+            <div class="metrics-grid">
+                <div class="metric-card pdr-card">
+                    <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+                        </svg></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Packet Delivery Ratio</span>
+                        <div class="metric-values">
+                            <div class="metric-col"><span class="metric-tag normal-tag">Normal</span><span
+                                    class="metric-value" id="pdrNormal">--</span></div>
+                            <div class="metric-col"><span class="metric-tag attack-tag">Attack</span><span
+                                    class="metric-value" id="pdrAttack">--</span></div>
+                            <div class="metric-col"><span class="metric-tag detected-tag">Detected</span><span
+                                    class="metric-value" id="pdrDetected">--</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card throughput-card">
+                    <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                        </svg></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Throughput (Kbps)</span>
+                        <div class="metric-values">
+                            <div class="metric-col"><span class="metric-tag normal-tag">Normal</span><span
+                                    class="metric-value" id="tpNormal">--</span></div>
+                            <div class="metric-col"><span class="metric-tag attack-tag">Attack</span><span
+                                    class="metric-value" id="tpAttack">--</span></div>
+                            <div class="metric-col"><span class="metric-tag detected-tag">Detected</span><span
+                                    class="metric-value" id="tpDetected">--</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card delay-card">
+                    <div class="metric-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <polyline points="12 6 12 12 16 14" />
+                        </svg></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Avg End-to-End Delay (ms)</span>
+                        <div class="metric-values">
+                            <div class="metric-col"><span class="metric-tag normal-tag">Normal</span><span
+                                    class="metric-value" id="delayNormal">--</span></div>
+                            <div class="metric-col"><span class="metric-tag attack-tag">Attack</span><span
+                                    class="metric-value" id="delayAttack">--</span></div>
+                            <div class="metric-col"><span class="metric-tag detected-tag">Detected</span><span
+                                    class="metric-value" id="delayDetected">--</span></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="metric-card wh-card">
+                    <div class="metric-icon danger"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2">
+                            <path
+                                d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
+                            <line x1="12" y1="9" x2="12" y2="13" />
+                            <line x1="12" y1="17" x2="12.01" y2="17" />
+                        </svg></div>
+                    <div class="metric-info">
+                        <span class="metric-label">Wormhole Impact</span>
+                        <div class="metric-values metric-values-2col">
+                            <div class="metric-col"><span class="metric-tag normal-tag">Total Pkts</span><span
+                                    class="metric-value" id="totalPackets">--</span></div>
+                            <div class="metric-col"><span class="metric-tag attack-tag">WH Affected</span><span
+                                    class="metric-value" id="whPackets">--</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card">
+                    <h3 class="chart-title">Packet Delivery Ratio</h3><canvas id="chartPDR"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Throughput</h3><canvas id="chartThroughput"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">End-to-End Delay</h3><canvas id="chartDelay"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Attack Distribution</h3><canvas id="chartDistribution"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── DETECTION RESULTS ───────────────────────────── -->
+        <section id="detection" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    </svg>
+                    Detection Results
+                </h2>
+                <p class="section-subtitle">Comparing traditional anomaly detection methods</p>
+            </div>
+
+            <div class="detection-grid">
+                <div class="detection-card" id="detCardHop">
+                    <div class="detection-method">
+                        <div class="method-icon hop-icon">HC</div>
+                        <h3>Hop-Count Anomaly</h3>
+                    </div>
+                    <p class="method-desc">Detects packets with fewer hops than geometrically expected for the
+                        source-destination distance.</p>
+                    <div class="method-metrics">
+                        <div class="method-metric"><span class="mm-label">Accuracy</span><span class="mm-value"
+                                id="hopAccuracy">--</span></div>
+                        <div class="method-metric"><span class="mm-label">Precision</span><span class="mm-value"
+                                id="hopPrecision">--</span></div>
+                        <div class="method-metric"><span class="mm-label">Recall</span><span class="mm-value"
+                                id="hopRecall">--</span></div>
+                        <div class="method-metric"><span class="mm-label">F1 Score</span><span class="mm-value"
+                                id="hopF1">--</span></div>
+                    </div>
+                    <div class="method-confusion">
+                        <span class="conf-item tp">TP: <b id="hopTP">-</b></span>
+                        <span class="conf-item fp">FP: <b id="hopFP">-</b></span>
+                        <span class="conf-item fn">FN: <b id="hopFN">-</b></span>
+                        <span class="conf-item tn">TN: <b id="hopTN">-</b></span>
+                    </div>
+                </div>
+
+                <div class="detection-card" id="detCardDelay">
+                    <div class="detection-method">
+                        <div class="method-icon delay-icon">DL</div>
+                        <h3>Delay Monitoring</h3>
+                    </div>
+                    <p class="method-desc">Flags packets with end-to-end delay below a statistical threshold (mean −
+                        k·σ).</p>
+                    <div class="method-metrics">
+                        <div class="method-metric"><span class="mm-label">Accuracy</span><span class="mm-value"
+                                id="delayAccuracy">--</span></div>
+                        <div class="method-metric"><span class="mm-label">Precision</span><span class="mm-value"
+                                id="delayPrecision">--</span></div>
+                        <div class="method-metric"><span class="mm-label">Recall</span><span class="mm-value"
+                                id="delayRecall">--</span></div>
+                        <div class="method-metric"><span class="mm-label">F1 Score</span><span class="mm-value"
+                                id="delayF1">--</span></div>
+                    </div>
+                    <div class="method-confusion">
+                        <span class="conf-item tp">TP: <b id="delayTP">-</b></span>
+                        <span class="conf-item fp">FP: <b id="delayFP">-</b></span>
+                        <span class="conf-item fn">FN: <b id="delayFN">-</b></span>
+                        <span class="conf-item tn">TN: <b id="delayTN">-</b></span>
+                    </div>
+                </div>
+
+                <div class="detection-card combined-card" id="detCardCombo">
+                    <div class="detection-method">
+                        <div class="method-icon combo-icon">CB</div>
+                        <h3>Combined Detection</h3>
+                    </div>
+                    <p class="method-desc">Logical OR of both methods — a packet is flagged if either detector triggers.
+                    </p>
+                    <div class="method-metrics">
+                        <div class="method-metric"><span class="mm-label">Accuracy</span><span class="mm-value"
+                                id="comboAccuracy">--</span></div>
+                        <div class="method-metric"><span class="mm-label">Precision</span><span class="mm-value"
+                                id="comboPrecision">--</span></div>
+                        <div class="method-metric"><span class="mm-label">Recall</span><span class="mm-value"
+                                id="comboRecall">--</span></div>
+                        <div class="method-metric"><span class="mm-label">F1 Score</span><span class="mm-value"
+                                id="comboF1">--</span></div>
+                    </div>
+                    <div class="method-confusion">
+                        <span class="conf-item tp">TP: <b id="comboTP">-</b></span>
+                        <span class="conf-item fp">FP: <b id="comboFP">-</b></span>
+                        <span class="conf-item fn">FN: <b id="comboFN">-</b></span>
+                        <span class="conf-item tn">TN: <b id="comboTN">-</b></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid single">
+                <div class="chart-card wide">
+                    <h3 class="chart-title">Detection Accuracy Comparison</h3>
+                    <canvas id="chartDetection"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── ML MODELS ───────────────────────────────────── -->
+        <section id="ml" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
+                        <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
+                    </svg>
+                    Machine Learning Classification
+                </h2>
+                <p class="section-subtitle">Ensemble XGBoost + Random Forest + SVM with Trust Score and Energy features
+                    — plus SHAP explainability</p>
+            </div>
+
+            <div class="ml-features">
+                <h3 class="features-title">Feature Engineering (7 Features)</h3>
+                <div class="features-grid">
+                    <div class="feature-chip"><span class="feature-num">1</span>Hop Count</div>
+                    <div class="feature-chip"><span class="feature-num">2</span>End-to-End Delay</div>
+                    <div class="feature-chip"><span class="feature-num">3</span>Source-Dest Distance</div>
+                    <div class="feature-chip"><span class="feature-num">4</span>Hop Ratio</div>
+                    <div class="feature-chip"><span class="feature-num">5</span>Delay per Hop</div>
+                    <div class="feature-chip"
+                        style="border-color:rgba(16,185,129,0.4);background:rgba(16,185,129,0.06)"><span
+                            class="feature-num" style="background:var(--accent-green)">6</span>Energy Consumed</div>
+                    <div class="feature-chip"
+                        style="border-color:rgba(139,92,246,0.4);background:rgba(139,92,246,0.06)"><span
+                            class="feature-num" style="background:var(--accent-purple)">7</span>Min Trust Score</div>
+                </div>
+                <div class="ml-sample-info">
+                    <span id="mlSamples">--</span> samples &nbsp;|&nbsp; <span id="mlPositive">--</span> positive
+                    (wormhole) &nbsp;|&nbsp; 70/30 train-test split
+                </div>
+            </div>
+
+            <div class="ml-models-grid">
+                <!-- Random Forest -->
+                <div class="ml-card rf-card">
+                    <div class="ml-card-header">
+                        <div class="ml-icon rf-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M10 20v-6h4v6" />
+                                <path d="M2 20h20" />
+                                <path d="M12 2L2 10h20L12 2z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Random Forest</h3>
+                            <p>100 Decision Trees</p>
+                        </div>
+                    </div>
+                    <div class="ml-metrics">
+                        <div class="ml-metric-ring">
+                            <svg viewBox="0 0 120 120" class="ring-svg">
+                                <circle cx="60" cy="60" r="52" class="ring-bg" />
+                                <circle cx="60" cy="60" r="52" class="ring-fill rf-ring" id="rfRing" style="--pct:0" />
+                            </svg>
+                            <div class="ring-label">
+                                <span class="ring-value" id="rfAccuracy">--</span>
+                                <span class="ring-text">Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="ml-metric-list">
+                            <div class="ml-metric-item"><span>Precision</span><span id="rfPrecision">--</span></div>
+                            <div class="ml-metric-item"><span>Recall</span><span id="rfRecall">--</span></div>
+                            <div class="ml-metric-item"><span>F1 Score</span><span id="rfF1">--</span></div>
+                        </div>
+                    </div>
+                    <div class="ml-cm">
+                        <h4>Confusion Matrix</h4>
+                        <table class="cm-table" id="rfCM">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Pred Normal</th>
+                                    <th>Pred Wormhole</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="cm-label">Actual Normal</td>
+                                    <td class="cm-tn" id="rfTN">-</td>
+                                    <td class="cm-fp" id="rfFP">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="cm-label">Actual Wormhole</td>
+                                    <td class="cm-fn" id="rfFN">-</td>
+                                    <td class="cm-tp" id="rfTP">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SVM -->
+                <div class="ml-card svm-card">
+                    <div class="ml-card-header">
+                        <div class="ml-icon svm-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10" />
+                                <line x1="2" y1="12" x2="22" y2="12" />
+                                <path
+                                    d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Support Vector Machine</h3>
+                            <p>RBF Kernel, C=1.0</p>
+                        </div>
+                    </div>
+                    <div class="ml-metrics">
+                        <div class="ml-metric-ring">
+                            <svg viewBox="0 0 120 120" class="ring-svg">
+                                <circle cx="60" cy="60" r="52" class="ring-bg" />
+                                <circle cx="60" cy="60" r="52" class="ring-fill svm-ring" id="svmRing"
+                                    style="--pct:0" />
+                            </svg>
+                            <div class="ring-label">
+                                <span class="ring-value" id="svmAccuracy">--</span>
+                                <span class="ring-text">Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="ml-metric-list">
+                            <div class="ml-metric-item"><span>Precision</span><span id="svmPrecision">--</span></div>
+                            <div class="ml-metric-item"><span>Recall</span><span id="svmRecall">--</span></div>
+                            <div class="ml-metric-item"><span>F1 Score</span><span id="svmF1">--</span></div>
+                        </div>
+                    </div>
+                    <div class="ml-cm">
+                        <h4>Confusion Matrix</h4>
+                        <table class="cm-table" id="svmCM">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Pred Normal</th>
+                                    <th>Pred Wormhole</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="cm-label">Actual Normal</td>
+                                    <td class="cm-tn" id="svmTN">-</td>
+                                    <td class="cm-fp" id="svmFP">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="cm-label">Actual Wormhole</td>
+                                    <td class="cm-fn" id="svmFN">-</td>
+                                    <td class="cm-tp" id="svmTP">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <!-- XGBoost + Ensemble Row -->
+            <div class="ml-models-grid" style="margin-top:24px">
+                <!-- XGBoost -->
+                <div class="ml-card xgb-card">
+                    <div class="ml-card-header">
+                        <div class="ml-icon xgb-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="22 12 18 12 15 21 9 3 6 12 2 12" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>XGBoost</h3>
+                            <p id="xgbNote">150 Trees, lr=0.1</p>
+                        </div>
+                    </div>
+                    <div class="ml-metrics">
+                        <div class="ml-metric-ring">
+                            <svg viewBox="0 0 120 120" class="ring-svg">
+                                <circle cx="60" cy="60" r="52" class="ring-bg" />
+                                <circle cx="60" cy="60" r="52" class="ring-fill xgb-ring" id="xgbRing"
+                                    style="--pct:0" />
+                            </svg>
+                            <div class="ring-label">
+                                <span class="ring-value" id="xgbAccuracy">--</span>
+                                <span class="ring-text">Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="ml-metric-list">
+                            <div class="ml-metric-item"><span>Precision</span><span id="xgbPrecision">--</span></div>
+                            <div class="ml-metric-item"><span>Recall</span><span id="xgbRecall">--</span></div>
+                            <div class="ml-metric-item"><span>F1 Score</span><span id="xgbF1">--</span></div>
+                        </div>
+                    </div>
+                    <div class="ml-cm">
+                        <h4>Confusion Matrix</h4>
+                        <table class="cm-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Pred Normal</th>
+                                    <th>Pred Wormhole</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="cm-label">Actual Normal</td>
+                                    <td class="cm-tn" id="xgbTN">-</td>
+                                    <td class="cm-fp" id="xgbFP">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="cm-label">Actual Wormhole</td>
+                                    <td class="cm-fn" id="xgbFN">-</td>
+                                    <td class="cm-tp" id="xgbTP">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Ensemble -->
+                <div class="ml-card ens-card">
+                    <div class="ml-card-header">
+                        <div class="ml-icon ens-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                                <path d="M2 17l10 5 10-5" />
+                                <path d="M2 12l10 5 10-5" />
+                            </svg>
+                        </div>
+                        <div>
+                            <h3>Ensemble Vote</h3>
+                            <p>RF + SVM + XGBoost</p>
+                        </div>
+                    </div>
+                    <div class="ml-metrics">
+                        <div class="ml-metric-ring">
+                            <svg viewBox="0 0 120 120" class="ring-svg">
+                                <circle cx="60" cy="60" r="52" class="ring-bg" />
+                                <circle cx="60" cy="60" r="52" class="ring-fill ens-ring" id="ensRing"
+                                    style="--pct:0" />
+                            </svg>
+                            <div class="ring-label">
+                                <span class="ring-value" id="ensAccuracy">--</span>
+                                <span class="ring-text">Accuracy</span>
+                            </div>
+                        </div>
+                        <div class="ml-metric-list">
+                            <div class="ml-metric-item"><span>Precision</span><span id="ensPrecision">--</span></div>
+                            <div class="ml-metric-item"><span>Recall</span><span id="ensRecall">--</span></div>
+                            <div class="ml-metric-item"><span>F1 Score</span><span id="ensF1">--</span></div>
+                        </div>
+                    </div>
+                    <div class="ml-cm">
+                        <h4>Confusion Matrix</h4>
+                        <table class="cm-table">
+                            <thead>
+                                <tr>
+                                    <th></th>
+                                    <th>Pred Normal</th>
+                                    <th>Pred Wormhole</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td class="cm-label">Actual Normal</td>
+                                    <td class="cm-tn" id="ensTN">-</td>
+                                    <td class="cm-fp" id="ensFP">-</td>
+                                </tr>
+                                <tr>
+                                    <td class="cm-label">Actual Wormhole</td>
+                                    <td class="cm-fn" id="ensFN">-</td>
+                                    <td class="cm-tp" id="ensTP">-</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid single">
+                <div class="chart-card wide">
+                    <h3 class="chart-title">All ML Classifiers Comparison</h3>
+                    <canvas id="chartML"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── ENERGY ANALYSIS ────────────────────────────── -->
+        <section id="energy" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2" />
+                    </svg>
+                    Energy Consumption Analysis
+                </h2>
+                <p class="section-subtitle">Comparing node energy usage before attack, during attack, and after
+                    detection with self-healing routing</p>
+            </div>
+
+            <div class="energy-cards">
+                <div class="energy-card energy-normal">
+                    <div class="energy-icon" style="background:linear-gradient(135deg,#10b981,#06b6d4)">⚡</div>
+                    <h3>Normal Operation</h3>
+                    <div class="energy-stats">
+                        <div class="energy-stat"><span>Avg Energy/Packet</span><span id="energyNormAvg">--</span></div>
+                        <div class="energy-stat"><span>Max Energy</span><span id="energyNormMax">--</span></div>
+                        <div class="energy-stat"><span>Total Energy</span><span id="energyNormTotal">--</span></div>
+                        <div class="energy-stat"><span>Packets</span><span id="energyNormPkts">--</span></div>
+                    </div>
+                </div>
+                <div class="energy-card energy-attack">
+                    <div class="energy-icon" style="background:linear-gradient(135deg,#ef4444,#f59e0b)">☠</div>
+                    <h3>Under Attack</h3>
+                    <div class="energy-stats">
+                        <div class="energy-stat"><span>Avg Energy/Packet</span><span id="energyAtkAvg">--</span></div>
+                        <div class="energy-stat"><span>Max Energy</span><span id="energyAtkMax">--</span></div>
+                        <div class="energy-stat"><span>Total Energy</span><span id="energyAtkTotal">--</span></div>
+                        <div class="energy-stat"><span>Packets</span><span id="energyAtkPkts">--</span></div>
+                    </div>
+                </div>
+                <div class="energy-card energy-detected">
+                    <div class="energy-icon" style="background:linear-gradient(135deg,#8b5cf6,#ec4899)">🛡</div>
+                    <h3>Post Detection</h3>
+                    <div class="energy-stats">
+                        <div class="energy-stat"><span>Avg Energy/Packet</span><span id="energyDetAvg">--</span></div>
+                        <div class="energy-stat"><span>Max Energy</span><span id="energyDetMax">--</span></div>
+                        <div class="energy-stat"><span>Total Energy</span><span id="energyDetTotal">--</span></div>
+                        <div class="energy-stat"><span>Packets</span><span id="energyDetPkts">--</span></div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card wide">
+                    <h3 class="chart-title">Energy Consumption Comparison (µJ/packet)</h3>
+                    <canvas id="chartEnergy"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Energy Distribution</h3>
+                    <canvas id="chartEnergyDist"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── TRUST & REROUTING ──────────────────────────── -->
+        <section id="trust" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                        <polyline points="9 12 11 14 15 10" />
+                    </svg>
+                    Trust Score System &amp; Self-Healing Routing
+                </h2>
+                <p class="section-subtitle">Adaptive trust scoring per node — malicious nodes are isolated and packets
+                    are rerouted through safe paths</p>
+            </div>
+
+            <div class="trust-summary">
+                <div class="trust-stat-card">
+                    <span class="trust-stat-label">Confirmed Malicious</span>
+                    <span class="trust-stat-value danger-val" id="trustMalCount">--</span>
+                </div>
+                <div class="trust-stat-card">
+                    <span class="trust-stat-label">Low Trust Nodes (&lt;0.5)</span>
+                    <span class="trust-stat-value warn-val" id="trustLowCount">--</span>
+                </div>
+                <div class="trust-stat-card">
+                    <span class="trust-stat-label">Healthy Nodes</span>
+                    <span class="trust-stat-value good-val" id="trustGoodCount">--</span>
+                </div>
+                <div class="trust-stat-card">
+                    <span class="trust-stat-label">Total Nodes</span>
+                    <span class="trust-stat-value" id="trustTotalCount">--</span>
+                </div>
+            </div>
+
+            <div class="charts-grid">
+                <div class="chart-card wide">
+                    <h3 class="chart-title">Node Trust Score Distribution</h3>
+                    <canvas id="chartTrust"></canvas>
+                </div>
+                <div class="chart-card">
+                    <h3 class="chart-title">Rerouting Impact</h3>
+                    <canvas id="chartReroute"></canvas>
+                </div>
+            </div>
+
+            <!-- Wormhole Pairs Table -->
+            <div style="margin-top:32px">
+                <h3 style="font-size:1rem;font-weight:700;color:var(--text-secondary);margin-bottom:16px;">Detected
+                    Wormhole Tunnels</h3>
+                <div id="whPairsTable" class="wh-pairs-table">--</div>
+            </div>
+        </section>
+
+        <!-- ── XAI / SHAP ─────────────────────────────────── -->
+        <section id="xai" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <circle cx="12" cy="12" r="10" />
+                        <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                        <line x1="12" y1="17" x2="12.01" y2="17" />
+                    </svg>
+                    Explainable AI (SHAP Analysis)
+                </h2>
+                <p class="section-subtitle">SHAP feature importance values explain <em>why</em> the model flagged
+                    specific packets as wormhole attacks</p>
+            </div>
+
+            <div id="shapUnavailableNote" class="shap-unavailable hidden">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                    <circle cx="12" cy="12" r="10" />
+                    <line x1="12" y1="8" x2="12" y2="12" />
+                    <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+                <p>SHAP values not yet available. Run the simulation first, or install the <code>shap</code> library.
+                </p>
+            </div>
+
+            <div id="shapContent">
+                <div class="charts-grid">
+                    <div class="chart-card wide">
+                        <h3 class="chart-title">Mean |SHAP| Value — Feature Importance</h3>
+                        <canvas id="chartSHAP"></canvas>
+                    </div>
+                    <div class="chart-card">
+                        <h3 class="chart-title">RF Feature Importances (Gini)</h3>
+                        <canvas id="chartRFImportance"></canvas>
+                    </div>
+                </div>
+
+                <div class="shap-legend">
+                    <div class="shap-legend-item">
+                        <span class="shap-bar" style="background:linear-gradient(90deg,#ef4444,#f59e0b)"></span>
+                        <span>High impact on wormhole classification</span>
+                    </div>
+                    <div class="shap-legend-item">
+                        <span class="shap-bar" style="background:linear-gradient(90deg,#3b82f6,#8b5cf6)"></span>
+                        <span>Moderate feature contribution</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experiments Comparison Section -->
+        <section id="experiments" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <path
+                            d="M9 3H5a2 2 0 0 0-2 2v4m6-6h10a2 2 0 0 1 2 2v4M9 3v18m0 0h10a2 2 0 0 0 2-2V9M9 21H5a2 2 0 0 1-2-2V9m0 0h18" />
+                    </svg>
+                    Experiment Comparison
+                </h2>
+                <p class="section-subtitle">Run all 3 experiments and compare metrics side-by-side. Run simulation with
+                    different experiment modes to populate.</p>
+            </div>
+            <div class="exp-comparison-grid" id="expComparisonGrid">
+                <div class="exp-compare-placeholder">Run each experiment mode (E1, E2, E3) using the simulation controls
+                    above, then return here for comparison.</div>
+            </div>
+            <div class="charts-grid single" style="margin-top:32px">
+                <div class="chart-card wide">
+                    <h3 class="chart-title">Experiment PDR Comparison</h3>
+                    <canvas id="chartExpComparison"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- ── PACKET LOGS ─────────────────────────────────── -->
+        <section id="logs" class="section hidden-section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="28" height="28">
+                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                        <polyline points="14 2 14 8 20 8" />
+                    </svg>
+                    Packet Transmission Logs
+                </h2>
+                <p class="section-subtitle">Detailed per-packet data from the wormhole attack scenario (first 50
+                    packets)</p>
+            </div>
+
+            <div class="table-container">
+                <table class="log-table">
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Source</th>
+                            <th>Dest</th>
+                            <th>Hops</th>
+                            <th>Delay (ms)</th>
+                            <th>Energy (µJ)</th>
+                            <th>Status</th>
+                            <th>Wormhole</th>
+                            <th>Path</th>
+                        </tr>
+                    </thead>
+                    <tbody id="logTableBody">
+                        <tr>
+                            <td colspan="8" class="empty-log">Run simulation to see packet logs</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <!-- ── FOOTER ──────────────────────────────────────── -->
+        <footer class="footer">
+            <p>Advanced AI-Based Wormhole Attack Detection Framework for WSN &mdash; Final Year Project &copy; 2026</p>
+            <p class="footer-tech">Python &middot; Flask &middot; NetworkX &middot; XGBoost &middot; SHAP &middot;
+                scikit-learn &middot; Chart.js &middot; vis-network</p>
+        </footer>
+
+    </main>
+
+    <script src="/static/js/app.js"></script>
+</body>
+
+</html>
